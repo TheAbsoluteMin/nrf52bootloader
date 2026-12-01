@@ -222,7 +222,7 @@ if (TRACE_ETM STREQUAL "1")
   target_compile_definitions(bootloader PUBLIC ENABLE_TRACE)
 endif ()
 
-if (MCU_VARIANT STREQUAL "nrf52")
+if (MCU_VARIANT STREQUAL "nrf52" OR BOARD STREQUAL "upen")
   # UART transport
   target_sources(bootloader PUBLIC
     ${SDK_DIR}/libraries/uart/app_uart.c
