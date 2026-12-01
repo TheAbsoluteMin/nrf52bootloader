@@ -224,6 +224,9 @@ endif ()
 
 if (MCU_VARIANT STREQUAL "nrf52" OR BOARD STREQUAL "upen")
   target_compile_definitions(bootloader PUBLIC USE_UART_DFU)
+   if (EXISTS "${CMAKE_CURRENT_LIST_DIR}/src/boards/${BOARD}/pinconfig.c")
+    target_sources(bootloader PUBLIC src/boards/${BOARD}/pinconfig.c)
+  endif ()
   # UART transport
   target_sources(bootloader PUBLIC
     ${SDK_DIR}/libraries/uart/app_uart.c
