@@ -18,8 +18,8 @@
  *------------------------------------------------------------------*/
 #define RX_PIN_NUMBER         PINNUM(0, 17)  // P0.17 receives from CP2102N TXD (Pin 18)
 #define TX_PIN_NUMBER         PINNUM(0, 11)  // P0.11 transmits to CP2102N RXD (Pin 17)
-#define CTS_PIN_NUMBER        0
-#define RTS_PIN_NUMBER        0
+#define CTS_PIN_NUMBER        0xFFFFFFFF
+#define RTS_PIN_NUMBER        0xFFFFFFFF
 #define HWFC                  false
 
 /*------------------------------------------------------------------*/
