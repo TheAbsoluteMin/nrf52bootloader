@@ -143,7 +143,7 @@ static void wait_for_events(void)
     // Event received. Process it from the scheduler.
     app_sched_execute();
 
-#ifdef NRF_USBD
+#if defined(NRF_USBD) && !defined(USE_UART_DFU)
     // skip if usb is not inited ( e.g OTA / finializing sd/bootloader )
     if ( tusb_inited() )
     {
