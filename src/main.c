@@ -64,7 +64,7 @@
 #include "nrf_mbr.h"
 #include "pstorage.h"
 
-#ifdef NRF_USBD
+#if defined(NRF_USBD) && !defined(USE_UART_DFU)
 
 #include "uf2/uf2.h"
 #include "nrf_usbd.h"
@@ -298,7 +298,7 @@ static void check_dfu_mode(void) {
 
   // App mode: Double Reset detection or DFU startup for nrf52832
   if (!(just_start_app || dfu_start || !valid_app)) {
-#ifdef NRF52832_XXAA
+#if defined(NRF52832_XXAA) || defined(USE_UART_DFU)
     /* Even DFU is not active, we still force an 1000 ms dfu serial mode when startup
      * to support auto programming from Arduino IDE
      * Note: Double Reset WONT work with nrf52832 since all its SRAM got cleared with GPIO reset. */
@@ -556,7 +556,7 @@ uint32_t proc_soc(void) {
   if (NRF_SUCCESS == err) {
     pstorage_sys_event_handler(soc_evt);
 
-#ifdef NRF_USBD
+#if defined(NRF_USBD) && !defined(USE_UART_DFU)
     /*------------- usb power event handler -------------*/
     int32_t usbevt = (soc_evt == NRF_EVT_POWER_USB_DETECTED) ? NRFX_POWER_USB_EVT_DETECTED :
                      (soc_evt == NRF_EVT_POWER_USB_POWER_READY) ? NRFX_POWER_USB_EVT_READY :
