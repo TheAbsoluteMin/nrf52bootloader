@@ -223,6 +223,7 @@ if (TRACE_ETM STREQUAL "1")
 endif ()
 
 if (MCU_VARIANT STREQUAL "nrf52" OR BOARD STREQUAL "upen")
+  target_compile_definitions(bootloader PUBLIC USE_UART_DFU)
   # UART transport
   target_sources(bootloader PUBLIC
     ${SDK_DIR}/libraries/uart/app_uart.c
